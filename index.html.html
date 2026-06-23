@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vinay Kumar Gorantala — Software Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e13;
+    --surface:#11171f;
+    --surface-2:#161e29;
+    --line: rgba(232,230,223,0.10);
+    --text:#e8e6df;
+    --muted:#8b93a1;
+    --accent:#5eead4;
+    --accent-dim: rgba(94,234,212,0.14);
+    --warn:#f4b860;
+    --warn-dim: rgba(244,184,96,0.14);
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'IBM Plex Sans', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+      radial-gradient(circle at 15% 8%, rgba(94,234,212,0.05), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(244,184,96,0.04), transparent 40%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{
+    max-width:1040px;
+    margin:0 auto;
+    padding:0 28px;
+    position:relative;
+    z-index:1;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(10,14,19,0.75);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 28px;
+  }
+  .nav-mark{
+    font-family:var(--font-mono);
+    font-size:14px;
+    letter-spacing:0.04em;
+    color:var(--accent);
+    border:1px solid var(--accent-dim);
+    background:var(--accent-dim);
+    padding:5px 10px;
+    border-radius:4px;
+  }
+  .nav-links{
+    display:flex;
+    gap:28px;
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--muted);
+  }
+  .nav-links a{transition:color .2s;}
+  .nav-links a:hover{color:var(--accent);}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding:110px 0 90px;
+    position:relative;
+  }
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--accent);
+    background:var(--accent-dim);
+    border:1px solid rgba(94,234,212,0.25);
+    padding:6px 12px;
+    border-radius:20px;
+    margin-bottom:28px;
+  }
+  .badge .dot{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 8px var(--accent);
+  }
+  h1.headline{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(36px, 6vw, 64px);
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    max-width:780px;
+  }
+  h1.headline .accent{color:var(--accent);}
+  .lede{
+    margin-top:24px;
+    font-size:18px;
+    color:var(--muted);
+    max-width:560px;
+  }
+  .hero-cta{
+    display:flex;
+    gap:14px;
+    margin-top:36px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:var(--font-mono);
+    font-size:13px;
+    padding:12px 20px;
+    border-radius:6px;
+    border:1px solid var(--line);
+    transition:all .2s;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .btn-primary{
+    background:var(--accent);
+    color:#06241f;
+    border-color:var(--accent);
+    font-weight:500;
+  }
+  .btn-primary:hover{
+    box-shadow:0 0 24px rgba(94,234,212,0.35);
+    transform:translateY(-1px);
+  }
+  .btn-ghost{
+    color:var(--text);
+  }
+  .btn-ghost:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+
+  /* hash chain decoration */
+  .chain-strip{
+    margin-top:64px;
+    display:flex;
+    align-items:center;
+    gap:0;
+    overflow:hidden;
+    opacity:0.55;
+  }
+  .chain-strip .block{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--muted);
+    border:1px solid var(--line);
+    padding:8px 12px;
+    border-radius:4px;
+    white-space:nowrap;
+    background:var(--surface);
+  }
+  .chain-strip .link{
+    width:22px;
+    height:1px;
+    background:var(--line);
+    flex-shrink:0;
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{
+    padding:90px 0;
+    border-top:1px solid var(--line);
+    position:relative;
+  }
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.08em;
+    color:var(--warn);
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  h2.section-title{
+    font-family:var(--font-display);
+    font-size:clamp(26px,3.4vw,38px);
+    font-weight:700;
+    margin-bottom:46px;
+    max-width:600px;
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:48px;
+  }
+  .about-grid p{
+    color:var(--muted);
+    font-size:16px;
+    max-width:520px;
+  }
+  .about-grid p + p{margin-top:14px;}
+  .info-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:24px;
+    font-family:var(--font-mono);
+    font-size:13px;
+  }
+  .info-card .row{
+    display:flex;
+    justify-content:space-between;
+    padding:10px 0;
+    border-bottom:1px solid var(--line);
+    gap:16px;
+  }
+  .info-card .row:last-child{border-bottom:none;}
+  .info-card .k{color:var(--muted);}
+  .info-card .v{color:var(--text);text-align:right;}
+
+  /* ---------- EXPERIENCE ---------- */
+  .log{
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:var(--surface);
+    overflow:hidden;
+  }
+  .log-entry{
+    display:grid;
+    grid-template-columns:140px 1fr;
+    gap:24px;
+    padding:26px 28px;
+    border-bottom:1px solid var(--line);
+  }
+  .log-entry:last-child{border-bottom:none;}
+  .log-ts{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--accent);
+  }
+  .log-body h3{
+    font-family:var(--font-display);
+    font-size:18px;
+    font-weight:500;
+    margin-bottom:6px;
+  }
+  .log-body .org{
+    color:var(--muted);
+    font-size:13px;
+    font-family:var(--font-mono);
+    margin-bottom:10px;
+    display:block;
+  }
+  .log-body p{
+    color:var(--muted);
+    font-size:14.5px;
+    max-width:560px;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .blocks{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+  }
+  .block-card{
+    border:1px solid var(--line);
+    background:var(--surface);
+    border-radius:10px;
+    padding:30px;
+    position:relative;
+    margin-bottom:28px;
+    transition:border-color .25s, box-shadow .25s;
+  }
+  .block-card:hover{
+    border-color:rgba(94,234,212,0.35);
+    box-shadow:0 0 32px rgba(94,234,212,0.06);
+  }
+  .block-link{
+    position:absolute;
+    left:39px;
+    top:-28px;
+    width:1px;
+    height:28px;
+    background:var(--line);
+  }
+  .blocks .block-card:first-child .block-link{display:none;}
+  .block-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .block-id{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--accent);
+    background:var(--accent-dim);
+    border:1px solid rgba(94,234,212,0.25);
+    padding:4px 10px;
+    border-radius:4px;
+  }
+  .block-hash{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--muted);
+    text-align:right;
+  }
+  .block-card h3{
+    font-family:var(--font-display);
+    font-size:22px;
+    font-weight:700;
+    margin-top:18px;
+  }
+  .block-card p.desc{
+    color:var(--muted);
+    margin-top:10px;
+    max-width:620px;
+    font-size:15px;
+  }
+  .tags{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:20px;
+  }
+  .tag{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--text);
+    border:1px solid var(--line);
+    padding:5px 10px;
+    border-radius:4px;
+    background:var(--surface-2);
+  }
+
+  /* ---------- SKILLS ---------- */
+  .terminal{
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:var(--surface);
+    overflow:hidden;
+  }
+  .terminal-head{
+    display:flex;
+    gap:8px;
+    padding:14px 18px;
+    border-bottom:1px solid var(--line);
+  }
+  .terminal-head span{
+    width:10px;height:10px;border-radius:50%;
+    background:var(--line);
+  }
+  .terminal-body{
+    padding:28px;
+    font-family:var(--font-mono);
+    font-size:14px;
+  }
+  .terminal-body .cmd{color:var(--accent);margin-bottom:18px;}
+  .terminal-body .cmd::before{content:"$ ";color:var(--muted);}
+  .skill-group{margin-bottom:22px;}
+  .skill-group:last-child{margin-bottom:0;}
+  .skill-group .label{
+    color:var(--warn);
+    font-size:12px;
+    margin-bottom:10px;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+  }
+  .skill-pills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .skill-pills .tag{font-size:12.5px;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-card{
+    border:1px solid var(--line);
+    background:var(--surface);
+    border-radius:14px;
+    padding:50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:32px;
+    flex-wrap:wrap;
+  }
+  .contact-card h2{
+    font-family:var(--font-display);
+    font-size:clamp(24px,3vw,32px);
+    font-weight:700;
+    max-width:420px;
+  }
+  .contact-links{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    font-family:var(--font-mono);
+    font-size:14px;
+  }
+  .contact-links a{
+    color:var(--text);
+    transition:color .2s;
+  }
+  .contact-links a:hover{color:var(--accent);}
+  .contact-links .lbl{color:var(--muted);font-size:11px;display:block;margin-bottom:2px;}
+
+  footer{
+    text-align:center;
+    padding:32px 0 50px;
+    color:var(--muted);
+    font-family:var(--font-mono);
+    font-size:12px;
+  }
+
+  @media (max-width:720px){
+    .about-grid{grid-template-columns:1fr;}
+    .log-entry{grid-template-columns:1fr;gap:8px;}
+    .contact-card{flex-direction:column;align-items:flex-start;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+    .reveal{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-mark">VKG</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="badge"><span class="dot"></span> OPEN TO SOFTWARE DEVELOPER ROLES</div>
+    <h1 class="headline">I build software that can <span class="accent">prove itself true.</span></h1>
+    <p class="lede">Vinay Kumar Gorantala — a software developer from Hyderabad who likes problems where trust has to be engineered, not assumed. Recent work spans blockchain-verified credentials and voice-to-summary AI pipelines.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#projects">View projects →</a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    </div>
+
+    <div class="chain-strip">
+      <div class="block">block #01 · certi-chain</div>
+      <div class="link"></div>
+      <div class="block">hash 0x7f3a9c…</div>
+      <div class="link"></div>
+      <div class="block">block #02 · voice-summarizer</div>
+      <div class="link"></div>
+      <div class="block">hash 0xa12e4d…</div>
+      <div class="link"></div>
+      <div class="block">verified ✓</div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">// about</div>
+    <h2 class="section-title">CSE graduate, Hyderabad-based, building for production.</h2>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>I graduated in 2023 with a B.Tech in Computer Science from Balaji Institute of Technology, Narsampet, and have since been deepening my range across full-stack development, blockchain, and applied AI.</p>
+        <p>What connects my projects is a focus on verification — making sure a credential, a summary, or a transaction can be trusted without taking someone's word for it. That same instinct led me into cybersecurity and mobile development through hands-on internships.</p>
+      </div>
+      <div class="info-card reveal">
+        <div class="row"><span class="k">role</span><span class="v">Software Developer</span></div>
+        <div class="row"><span class="k">based in</span><span class="v">Hyderabad, India</span></div>
+        <div class="row"><span class="k">degree</span><span class="v">B.Tech, CSE</span></div>
+        <div class="row"><span class="k">institute</span><span class="v">Balaji Institute of Technology, Narsampet</span></div>
+        <div class="row"><span class="k">graduated</span><span class="v">2023</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow">// experience</div>
+    <h2 class="section-title">Internships that shaped how I build.</h2>
+    <div class="log reveal">
+      <div class="log-entry">
+        <div class="log-ts">May 2025</div>
+        <div class="log-body">
+          <h3>Junior Cybersecurity Intern</h3>
+          <span class="org">Cisco Networking Academy</span>
+          <p>Hands-on training in network security fundamentals, threat analysis, and practical defensive practices — the foundation I now apply when designing systems meant to resist tampering.</p>
+        </div>
+      </div>
+      <div class="log-entry">
+        <div class="log-ts">Mar 2025</div>
+        <div class="log-body">
+          <h3>Android Developer Intern</h3>
+          <span class="org">AICTE + EduSkills</span>
+          <p>Built mobile applications end to end, working across UI design and Android frameworks to ship functional, user-ready apps.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">// projects</div>
+    <h2 class="section-title">Two systems, one idea: don't trust, verify.</h2>
+    <div class="blocks">
+
+      <div class="block-card reveal">
+        <div class="block-head">
+          <span class="block-id">block #01</span>
+          <span class="block-hash">hash: 0x7f3a9c1e…<br>prev: 0x000000…</span>
+        </div>
+        <h3>CERTI-CHAIN</h3>
+        <p class="desc">An end-to-end blockchain platform for issuing, storing, and verifying certificates. Uses Ethereum smart contracts to make credentials tamperproof, so a certificate's authenticity can be checked on-chain instead of taken on faith — built to stop fake certificates at the source.</p>
+        <div class="tags">
+          <span class="tag">Flutter</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">MongoDB</span>
+          <span class="tag">Web3.js</span>
+          <span class="tag">Ethereum (Ganache/Remix)</span>
+        </div>
+      </div>
+
+      <div class="block-card reveal">
+        <div class="block-link"></div>
+        <div class="block-head">
+          <span class="block-id">block #02</span>
+          <span class="block-hash">hash: 0xa12e4d8b…<br>prev: 0x7f3a9c1e…</span>
+        </div>
+        <h3>AI Voice Note Summarizer</h3>
+        <p class="desc">A voice-to-insight pipeline: speech is transcribed, fed through an LLM to produce a clean summary, and optionally read back via text-to-speech. Built to turn rambling voice notes into something you can actually act on.</p>
+        <div class="tags">
+          <span class="tag">Whisper / AssemblyAI</span>
+          <span class="tag">OpenAI / Claude</span>
+          <span class="tag">Text-to-Speech</span>
+          <span class="tag">NLP pipeline</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">// skills</div>
+    <h2 class="section-title">What I work with.</h2>
+    <div class="terminal reveal">
+      <div class="terminal-head"><span></span><span></span><span></span></div>
+      <div class="terminal-body">
+        <div class="cmd">skills --list</div>
+        <div class="skill-group">
+          <div class="label">Technical</div>
+          <div class="skill-pills">
+            <span class="tag">Java (Full Stack)</span>
+            <span class="tag">Python</span>
+            <span class="tag">Bootstrap</span>
+            <span class="tag">SQL</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">Git</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="label">Soft skills</div>
+          <div class="skill-pills">
+            <span class="tag">Teamwork</span>
+            <span class="tag">Decision-Making</span>
+            <span class="tag">Problem Solving</span>
+            <span class="tag">Adaptability</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="eyebrow">// contact</div>
+    <div class="contact-card reveal">
+      <h2>Have a project in mind, or a role to talk about? Let's connect.</h2>
+      <div class="contact-links">
+        <div>
+          <span class="lbl">email</span>
+          <a href="mailto:vinaykumargorantalavk@gmail.com">vinaykumargorantalavk@gmail.com</a>
+        </div>
+        <div>
+          <span class="lbl">linkedin</span>
+          <a href="https://www.linkedin.com/in/vinay-kumargorantala-01b5b9290" target="_blank" rel="noopener">linkedin.com/in/vinay-kumargorantala</a>
+        </div>
+        <div>
+          <span class="lbl">location</span>
+          <span>Hyderabad, India</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Vinay Kumar Gorantala — built block by block.</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  els.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
